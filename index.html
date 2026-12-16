@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Di Re' Christmas Special</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#060f0c;--ink:#f4f7f2;--mut:#9fb5aa;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);
+--red:#ff4d5e;--red2:#c8102e;--grn:#34d399;--grn2:#0b8f5f;--gold:#ffc857;--hd:"Unbounded",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.7}
+.aurora i{position:absolute;border-radius:50%;animation:drift 20s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vmax;height:45vmax;left:-5%;top:5%;background:radial-gradient(#9b1027,transparent 65%)}
+.aurora i:nth-child(2){width:55vmax;height:45vmax;right:-5%;top:5%;background:radial-gradient(#0d7a4f,transparent 65%);animation-delay:-8s}
+.aurora i:nth-child(3){width:40vmax;height:30vmax;left:30%;bottom:-5%;background:radial-gradient(#7a5a12,transparent 65%);opacity:.5;animation-delay:-14s}
+@keyframes drift{to{transform:translate(4vmax,3vmax) scale(1.1)}}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:12px 20px;font-weight:800;color:#1a1200;background:linear-gradient(180deg,#ffd77a,var(--gold) 55%,#f0a92a);box-shadow:0 8px 24px rgba(255,200,87,.2),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s,opacity .2s}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+button.danger{background:rgba(255,77,94,.15);color:#ff9aa5;border:1px solid rgba(255,77,94,.4);box-shadow:none}
+input{font:inherit;font-size:18px;font-weight:700;width:100%;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink)}
+input:focus{border-color:rgba(255,200,87,.6);outline:none}
+input::placeholder{color:rgba(244,247,242,.35)}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:var(--mut)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.view{display:none;position:relative;z-index:1;min-height:100vh;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+.view.on{display:flex;flex-direction:column}
+.muted{color:var(--mut)}
+.err{color:#ffb3bd;font-weight:700;min-height:1.5em;margin-top:10px}
+.av{--h:140;flex:none;width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;font:700 13px var(--hd);color:#fff;background:linear-gradient(135deg,hsl(var(--h) 70% 58%),hsl(calc(var(--h) + 40) 65% 38%));box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.av.lg{width:72px;height:72px;font-size:24px}
+.brand{font-family:var(--hd);font-weight:800;letter-spacing:-.01em}
+.brand .r{color:var(--red)}.brand .g{color:var(--grn)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}
+.dot.on{background:var(--grn);box-shadow:0 0 10px var(--grn)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- JOIN -->
+<style>
+#join{align-items:center;justify-content:center}
+.card{width:100%;max-width:440px;padding:30px 24px}
+.card h1{font-size:clamp(26px,7vw,34px);text-align:center}
+.card .sub{text-align:center;margin:8px 0 4px}
+.ornament{display:block;margin:0 auto 12px;width:84px;height:84px;animation:sway 4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tpick{min-height:64px;border-radius:18px;font:700 16px var(--hd);color:#fff;box-shadow:none;border:2px solid transparent;opacity:.55}
+.tpick.red{background:linear-gradient(135deg,var(--red),var(--red2))}
+.tpick.green{background:linear-gradient(135deg,var(--grn),var(--grn2))}
+.tpick[aria-checked=true]{opacity:1;border-color:#fff;box-shadow:0 0 30px rgba(255,255,255,.2)}
+#codeIn{text-transform:uppercase;letter-spacing:.35em;font-family:var(--hd);text-align:center}
+#joinBtn{width:100%;margin-top:22px;min-height:56px;font-size:18px}
+.tvlink{margin-top:18px;text-align:center}.tvlink button{font-size:14px;min-height:44px}
+</style>
+<section id="join" class="view on">
+  <div class="card glass enter">
+    <svg class="ornament" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v14" stroke="#ffc857" stroke-width="3"/><rect x="42" y="12" width="16" height="10" rx="3" fill="#ffc857"/><circle cx="50" cy="58" r="36" fill="url(#og)"/><path d="M16 52c22 8 46 8 68 0M18 66c20 7 44 7 64 0" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/><circle cx="38" cy="42" r="7" fill="#fff" opacity=".35"/><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d5e"/><stop offset=".5" stop-color="#c8102e"/><stop offset="1" stop-color="#0b8f5f"/></linearGradient></defs></svg>
+    <h1 class="brand">Di Re' <span class="r">Christmas</span> <span class="g">Special</span></h1>
+    <p class="sub muted">Sign up, pick your team, and earn points for your side.</p>
+    <form id="joinForm" autocomplete="off">
+      <label for="nameIn">Your name</label>
+      <input id="nameIn" maxlength="18" placeholder="e.g. Nonna Maria" required>
+      <label>Your team</label>
+      <div class="teams" role="radiogroup" aria-label="Team">
+        <button type="button" class="tpick red" role="radio" aria-checked="false" data-team="red">Red team</button>
+        <button type="button" class="tpick green" role="radio" aria-checked="false" data-team="green">Green team</button>
+      </div>
+      <label for="codeIn">Room code</label>
+      <input id="codeIn" maxlength="4" placeholder="ABCD" autocapitalize="characters" required>
+      <button type="submit" id="joinBtn">Join</button>
+      <div class="err" id="joinErr" role="alert"></div>
+    </form>
+    <div class="tvlink"><button class="ghost" id="tvBtn" type="button">Open the TV leaderboard on this screen</button></div>
+  </div>
+</section>
+
+<!-- TV -->
+<style>
+#tv{padding:22px 26px}
+.tvtop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.tvtop h1{font-size:clamp(22px,2.6vw,38px)}
+.tvtop .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.tvgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 250px;gap:20px;align-items:stretch}
+@media(max-width:1000px){.tvgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:640px){.tvgrid{grid-template-columns:minmax(0,1fr)}}
+.team{display:flex;flex-direction:column;padding:22px;position:relative;overflow:hidden}
+.team::before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none}
+.team.red::before{background:radial-gradient(120% 60% at 50% 0,var(--red),transparent 70%)}
+.team.green::before{background:radial-gradient(120% 60% at 50% 0,var(--grn),transparent 70%)}
+.team.lead{box-shadow:0 0 0 2px rgba(255,200,87,.6),0 0 60px rgba(255,200,87,.18),0 20px 60px rgba(0,0,0,.35)}
+.thead{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tname{font:700 clamp(18px,1.8vw,26px) var(--hd);display:flex;align-items:center;gap:10px}
+.team.red .tname{color:#ff8f9b}.team.green .tname{color:#7ff0c3}
+.crown{width:40px;height:28px;color:var(--gold);filter:drop-shadow(0 0 10px rgba(255,200,87,.8));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.ttotal{position:relative;font:800 clamp(64px,8vw,132px)/1 var(--hd);margin:10px 0 4px;letter-spacing:-.03em}
+.team.red .ttotal{background:linear-gradient(180deg,#fff,#ff8f9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.team.green .ttotal{background:linear-gradient(180deg,#fff,#7ff0c3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttotal.bump{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.08)}}
+.tsub{position:relative;color:var(--mut);font-weight:700;margin-bottom:14px}
+.plist{position:relative;display:grid;gap:8px;align-content:start}
+.prow{position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);font-weight:800;font-size:clamp(15px,1.4vw,20px);transition:background .4s}
+.prow .rk{width:1.6em;color:var(--mut);font:700 14px var(--hd)}
+.prow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .sc{font:700 clamp(16px,1.6vw,22px) var(--hd)}
+.prow.flash{background:rgba(255,200,87,.22)}
+.prow.neg{background:rgba(255,77,94,.22)}
+.delta{position:absolute;right:14px;top:-6px;font:800 20px var(--hd);color:var(--gold);pointer-events:none;animation:rise 1.6s ease-out forwards}
+.delta.neg{color:#ff9aa5}
+@keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-34px)}}
+.empty{color:var(--mut);font-weight:700;padding:14px 4px}
+.side{display:flex;flex-direction:column;gap:16px}
+.joinbox{padding:18px;text-align:center}
+.joinbox .code{font:800 44px/1.1 var(--hd);letter-spacing:.08em;color:var(--gold);margin:4px 0}
+.qr{display:flex;justify-content:center;margin:10px auto;padding:10px;background:#fff;border-radius:16px;width:max-content}
+.qr img,.qr canvas{display:block}
+.vs{padding:16px}
+.vsbar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1);margin:10px 0 6px}
+.vsbar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.vsbar .r{background:linear-gradient(90deg,var(--red2),var(--red))}.vsbar .g{background:linear-gradient(90deg,var(--grn),var(--grn2))}
+.vsrow{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:16px}
+.modal.on{display:grid}
+.mcard{max-width:420px;width:100%;padding:26px;text-align:center}
+.mcard h2{font-size:22px;margin-bottom:6px}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+</style>
+<section id="tv" class="view">
+  <div class="tvtop">
+    <h1 class="brand">Di Re' <span class="r">Christmas</span> <span class="g">Special</span></h1>
+    <div class="act">
+      <span class="pill"><span class="dot" id="tvDot"></span><span id="tvConn">Connecting…</span></span>
+      <span class="pill" id="masterPill">No master phone</span>
+      <button class="ghost" id="masterBtn" type="button">Connect master phone</button>
+      <button class="ghost" id="newBtn" type="button">New game</button>
+    </div>
+  </div>
+  <div class="tvgrid">
+    <div class="team red glass" id="tRed"></div>
+    <div class="team green glass" id="tGreen"></div>
+    <div class="side">
+      <div class="joinbox glass"><div class="muted" style="font-weight:700;font-size:14px">Scan to join</div><div class="qr" id="joinQr"></div><div class="code" id="tvCode">····</div><div class="muted" style="font-size:12px;word-break:break-all" id="tvUrl"></div></div>
+      <div class="vs glass"><div class="muted" style="font-weight:700;font-size:14px">Tug of war</div><div class="vsbar"><i class="r" id="vsR" style="width:50%"></i><i class="g" id="vsG" style="width:50%"></i></div><div class="vsrow"><span style="color:#ff8f9b" id="vsRt">Red 0</span><span style="color:#7ff0c3" id="vsGt">Green 0</span></div></div>
+    </div>
+  </div>
+  <div class="modal" id="mModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mcard glass">
+      <h2 id="mTitle">Connect the master phone</h2>
+      <p class="muted" style="margin:0">Scan this with the phone that gives out points. Keep it private: anyone with this code can change scores.</p>
+      <div class="qr" id="masterQr"></div>
+      <div class="mbtns"><button class="ghost" type="button" id="mClose">Close</button></div>
+    </div>
+  </div>
+  <div class="modal" id="nModal" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+    <div class="mcard glass">
+      <h2 id="nTitle">Start a new game?</h2>
+      <p class="muted" style="margin:0">This removes every player and all points. It can't be undone.</p>
+      <div class="mbtns"><button class="ghost" type="button" id="nNo">Keep playing</button><button class="danger" type="button" id="nYes">Clear everything</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYER -->
+<style>
+#player{align-items:center}
+#player .wrap{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.me{padding:28px 22px;text-align:center;display:grid;gap:8px;justify-items:center;position:relative;overflow:hidden}
+.me::before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none}
+.me.red::before{background:radial-gradient(120% 70% at 50% 0,var(--red),transparent 70%)}
+.me.green::before{background:radial-gradient(120% 70% at 50% 0,var(--grn),transparent 70%)}
+.me>*{position:relative}
+.me .nm{font:700 24px var(--hd)}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.badge.red{background:rgba(255,77,94,.2);color:#ff9aa5;border:1px solid rgba(255,77,94,.5)}
+.badge.green{background:rgba(52,211,153,.18);color:#7ff0c3;border:1px solid rgba(52,211,153,.5)}
+.mypts{font:800 72px/1 var(--hd);margin-top:6px}
+.mypts.bump{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+.scorecards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{padding:16px;text-align:center}
+.sc b{display:block;font:800 34px var(--hd)}
+.sc.red b{color:#ff8f9b}.sc.green b{color:#7ff0c3}
+.status{text-align:center;color:var(--mut);font-weight:700;font-size:14px}
+</style>
+<section id="player" class="view">
+  <div class="wrap" id="pBody"></div>
+</section>
+
+<!-- MASTER -->
+<style>
+#master .wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mhead h1{font-size:20px}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}
+.steps span{font-weight:800;color:var(--mut);margin-right:4px}
+.steps button{min-height:44px;padding:8px 16px;background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-family:var(--hd)}
+.steps button[aria-pressed=true]{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.msec{padding:16px;display:grid;gap:10px}
+.msec h2{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.msec.red h2{color:#ff8f9b}.msec.green h2{color:#7ff0c3}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px 8px 10px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.mrow .btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px}
+.mrow .nm{font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .pts{font:700 22px var(--hd);min-width:2.6em;text-align:right}
+.mrow .minus,.mrow .plus{min-height:52px;min-width:0;padding:6px 10px;font:800 17px var(--hd);box-shadow:none}
+.mrow .minus{background:rgba(255,77,94,.18);color:#ff9aa5;border:1px solid rgba(255,77,94,.4)}
+.mrow .plus{background:linear-gradient(180deg,#5ee8b0,var(--grn));color:#04120c}
+.mrow .more{min-height:52px;min-width:44px;padding:0;background:transparent;color:var(--mut);box-shadow:none;font-size:20px}
+.mrow .opts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.mrow .opts button{min-height:40px;padding:6px 14px;font-size:14px}
+.addf{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+.addf input{padding:12px 14px;font-size:16px}
+.addf button{min-height:50px;padding:8px 14px;font-size:14px}
+.mfoot{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#111;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<section id="master" class="view">
+  <div class="wrap" id="mBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const PREFIX="direxmas26-",ICE={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rid=n=>{const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const a=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*1e9));for(const x of a)s+=A[x%A.length];return s};
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+function show(id){for(const v of document.querySelectorAll(".view"))v.classList.toggle("on",v.id===id)}
+function hue(s){let x=0;for(const c of String(s))x=(x*31+c.codePointAt(0))%360;return x}
+function avatar(n,lg){const t=String(n||"?").trim().split(/\s+/).map(w=>[...w][0]||"").join("").slice(0,2).toUpperCase();return`<span class="av${lg?" lg":""}" style="--h:${hue(n)}">${esc(t)}</span>`}
+const CROWN='<svg class="crown" viewBox="0 0 44 30" fill="currentColor" aria-label="Leading"><path d="M2 8l10 8 10-14 10 14 10-8-4 20H6z"/></svg>';
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1800)}
+const base=location.origin+location.pathname;
+function qr(el,text,size){el.innerHTML="";if(window.QRCode)try{new QRCode(el,{text,width:size,height:size,colorDark:"#060f0c",colorLight:"#ffffff"})}catch(e){}}
+function sortP(list){return list.slice().sort((a,b)=>b.pts-a.pts||a.name.localeCompare(b.name))}
+function totals(list){const t={red:0,green:0,rn:0,gn:0};for(const p of list){if(p.team==="red"){t.red+=p.pts;t.rn++}else{t.green+=p.pts;t.gn++}}return t}
+
+/* snow */
+const cv=$("#snow"),cx=cv.getContext("2d");let fl=[];
+function sz(){cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(110,innerWidth/10|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,w:Math.random()*6}))}
+function snow(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.85)";for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.35;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(snow)}
+sz();addEventListener("resize",sz);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)snow();
+
+/* sound (TV only) */
+let ac=null;function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}return ac}
+function bell(t,f,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.01;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);o2.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function ding(up){if(!ac)return;const t=ac.currentTime;if(up)[784,988,1319].forEach((f,i)=>bell(t+i*.07,f,.5,.12));else[392,330].forEach((f,i)=>bell(t+i*.1,f,.4,.12))}
+
+/* ================= TV ================= */
+let S=null,peer=null,tries=0;const conns=new Set();let prevPts={},prevTot={red:0,green:0};
+function persist(){save("dire-tv",S)}
+function startTV(){
+ audio();S=load("dire-tv",null);
+ if(!S||!S.code)S={code:rid(4),key:rid(10),players:{},hist:[]};persist();
+ show("tv");for(const p of Object.values(S.players))prevPts[p.id]=p.pts;
+ const t=totals(Object.values(S.players));prevTot={red:t.red,green:t.green};
+ renderTV();openTV();
+ $("#tvCode").textContent=S.code;$("#tvUrl").textContent=base.replace(/^https?:\/\//,"")+"?room="+S.code;qr($("#joinQr"),base+"?room="+S.code,170);
+}
+function setConn(ok,txt){$("#tvDot").classList.toggle("on",ok);$("#tvConn").textContent=txt}
+function openTV(){
+ if(!window.Peer){setConn(false,"Offline: check the internet");return}
+ if(peer)try{peer.destroy()}catch(e){}
+ peer=new Peer(PREFIX+S.code,ICE);
+ peer.on("open",()=>{tries=0;setConn(true,"Live")});
+ peer.on("error",e=>{if(e.type==="unavailable-id"){setConn(false,"Reconnecting…");setTimeout(openTV,Math.min(8000,2000+tries++*1500))}else if(e.type!=="peer-unavailable")setConn(false,"Connection problem")});
+ peer.on("disconnected",()=>{setConn(false,"Reconnecting…");setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+ peer.on("connection",c=>{conns.add(c);c.on("data",d=>tvMsg(c,d));const gone=()=>{conns.delete(c);if(c.master)masterStatus()};c.on("close",gone);c.on("error",gone)});
+}
+function masterStatus(){const n=[...conns].filter(c=>c.master&&c.open).length;$("#masterPill").innerHTML=n?`<span class="dot on"></span>Master phone connected`:"No master phone"}
+function list(){return Object.values(S.players).map(({id,name,team,pts})=>({id,name,team,pts}))}
+function broadcast(){const msg={t:"state",players:list()};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}}
+function changed(ev){persist();broadcast();renderTV(ev)}
+function tvMsg(c,d){
+ if(!d||typeof d!=="object")return;
+ if(d.t==="join"){
+  const name=String(d.name||"").trim().slice(0,18),team=d.team==="green"?"green":"red",tok=String(d.token||"").slice(0,40);
+  if(!name){c.send({t:"err",m:"Please enter your name"});return}
+  let p=Object.values(S.players).find(x=>x.token&&x.token===tok);
+  if(!p){const dup=Object.values(S.players).find(x=>x.name.toLowerCase()===name.toLowerCase());
+   if(dup&&!dup.token){p=dup;p.token=tok}
+   else if(dup){c.send({t:"err",m:"That name is already taken. Add an initial?"});return}
+   else{const id=rid(6);p=S.players[id]={id,name,team,pts:0,token:tok}}}
+  c.pid=p.id;c.send({t:"me",id:p.id});changed();return}
+ if(d.t==="master"){if(d.key===S.key){c.master=true;c.send({t:"mok"});c.send({t:"state",players:list()});masterStatus();$("#mModal").classList.remove("on")}else c.send({t:"err",m:"This master link is no longer valid. Scan the code on the TV again."});return}
+ if(!c.master)return;
+ const p=S.players[d.id];
+ if(d.t==="pts"&&p){const v=Math.max(-1000,Math.min(1000,Math.round(+d.d||0)));if(!v)return;p.pts+=v;S.hist.push({id:p.id,d:v});S.hist=S.hist.slice(-80);changed({id:p.id,d:v})}
+ if(d.t==="add"){const name=String(d.name||"").trim().slice(0,18);if(!name)return;if(Object.values(S.players).some(x=>x.name.toLowerCase()===name.toLowerCase())){c.send({t:"err",m:"That name is already on the board"});return}const id=rid(6);S.players[id]={id,name,team:d.team==="green"?"green":"red",pts:0,token:""};changed()}
+ if(d.t==="team"&&p){p.team=p.team==="red"?"green":"red";changed()}
+ if(d.t==="del"&&p){delete S.players[p.id];S.hist=S.hist.filter(h=>h.id!==p.id);changed()}
+ if(d.t==="undo"){const h=S.hist.pop();if(h&&S.players[h.id]){S.players[h.id].pts-=h.d;changed({id:h.id,d:-h.d})}else changed()}
+ if(d.t==="reset"){for(const x of Object.values(S.players))x.pts=0;S.hist=[];changed()}
+}
+function teamHTML(team,ps,total,lead){
+ const label=team==="red"?"Red team":"Green team";
+ return`<div class="thead"><div class="tname">${label}</div>${lead?CROWN:""}</div><div class="ttotal" id="tt-${team}">${total}</div><div class="tsub">${ps.length} player${ps.length===1?"":"s"}${lead?" · in the lead":""}</div>
+ <div class="plist">${ps.length?ps.map((p,i)=>`<div class="prow" data-id="${esc(p.id)}"><span class="rk">${i+1}</span>${avatar(p.name)}<span class="nm">${esc(p.name)}</span><span class="sc">${p.pts}</span></div>`).join(""):`<div class="empty">Waiting for players to join…</div>`}</div>`}
+function renderTV(ev){
+ const L=list(),t=totals(L),red=sortP(L.filter(p=>p.team==="red")),green=sortP(L.filter(p=>p.team==="green"));
+ const tr=$("#tRed"),tg=$("#tGreen");
+ tr.className="team red glass"+(t.red>t.green?" lead":"");tg.className="team green glass"+(t.green>t.red?" lead":"");
+ tr.innerHTML=teamHTML("red",red,t.red,t.red>t.green);tg.innerHTML=teamHTML("green",green,t.green,t.green>t.red);
+ const sum=Math.abs(t.red)+Math.abs(t.green);const rp=sum?Math.max(4,Math.min(96,Math.max(0,t.red)/Math.max(1,Math.max(0,t.red)+Math.max(0,t.green))*100)):50;
+ $("#vsR").style.width=rp+"%";$("#vsG").style.width=(100-rp)+"%";$("#vsRt").textContent="Red "+t.red;$("#vsGt").textContent="Green "+t.green;
+ if(ev){const row=document.querySelector(`.prow[data-id="${CSS.escape(ev.id)}"]`);if(row){row.classList.add(ev.d>0?"flash":"neg");const b=document.createElement("span");b.className="delta"+(ev.d<0?" neg":"");b.textContent=(ev.d>0?"+":"")+ev.d;row.appendChild(b);setTimeout(()=>row.classList.remove("flash","neg"),900)}ding(ev.d>0)}
+ for(const k of["red","green"])if(t[k]!==prevTot[k]){const e=$("#tt-"+k);if(e){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}}
+ prevTot={red:t.red,green:t.green};
+}
+$("#tvBtn").onclick=startTV;
+$("#masterBtn").onclick=()=>{qr($("#masterQr"),base+"?room="+S.code+"&key="+S.key,220);$("#mModal").classList.add("on")};
+$("#mClose").onclick=()=>$("#mModal").classList.remove("on");
+$("#newBtn").onclick=()=>$("#nModal").classList.add("on");
+$("#nNo").onclick=()=>$("#nModal").classList.remove("on");
+$("#nYes").onclick=()=>{S.players={};S.hist=[];S.key=rid(10);for(const c of conns)if(c.master)try{c.send({t:"err",m:"A new game started. Scan the master code on the TV again."});c.master=false}catch(e){}masterStatus();$("#nModal").classList.remove("on");changed();toast("New game started")};
+
+/* ================= PHONE (player + master) ================= */
+let ph=null;
+function phConnect(){
+ if(!window.Peer){phErr("Could not load the connection library. Check your internet.");return}
+ if(!ph.peer||ph.peer.destroyed){ph.peer=new Peer(ICE);ph.peer.on("open",dial);
+  ph.peer.on("error",e=>{if(e.type==="peer-unavailable"){if(!ph.ok){phErr("No game found with that code. Is the TV screen open?");try{ph.peer.destroy()}catch(x){}}else retry()}else if(!ph.ok)phErr("Could not connect ("+e.type+"). Try again.");else retry()});
+  ph.peer.on("disconnected",()=>{try{ph.peer.reconnect()}catch(e){}})}
+ else if(ph.peer.open)dial();
+}
+function dial(){const c=ph.peer.connect(PREFIX+ph.code,{reliable:true});ph.conn=c;
+ c.on("open",()=>{ph.retry=0;setLive(true);c.send(ph.role==="master"?{t:"master",key:ph.key}:{t:"join",name:ph.name,team:ph.team,token:ph.token})});
+ c.on("data",onData);c.on("close",()=>{setLive(false);if(!ph.dead)retry()})}
+function retry(){if(ph.dead)return;setLive(false);clearTimeout(ph.rt);ph.rt=setTimeout(()=>{ph.retry=(ph.retry||0)+1;phConnect()},Math.min(5000,1000+(ph.retry||0)*800))}
+function setLive(ok){const d=$("#liveDot");if(d)d.classList.toggle("on",ok);const l=$("#liveTxt");if(l)l.textContent=ok?"Connected":"Reconnecting…"}
+function phErr(m){if(ph.role==="master"&&ph.ok){toast(m);return}if(ph.role==="master"){show("master");$("#mBody").innerHTML=`<div class="glass" style="padding:24px;text-align:center"><h2 style="font-size:20px">Master phone</h2><p class="err">${esc(m)}</p><button type="button" onclick="location.reload()">Try again</button></div>`;return}
+ $("#joinErr").textContent=m;$("#joinBtn").disabled=false;if(ph.ok){show("join");ph.ok=false}}
+function onData(d){if(!d)return;
+ if(d.t==="err"){if(ph.role==="player"&&!ph.ok){ph.dead=true;try{ph.conn.close()}catch(e){}phErr(d.m)}else if(ph.role==="master"){if(!ph.ok){ph.dead=true}phErr(d.m)}return}
+ if(d.t==="me"){ph.myId=d.id;ph.ok=true;save("dire-me",{code:ph.code,name:ph.name,team:ph.team,token:ph.token});show("player");return}
+ if(d.t==="mok"){ph.ok=true;save("dire-master",{code:ph.code,key:ph.key});show("master");return}
+ if(d.t==="state"){ph.players=d.players;if(ph.role==="master")renderMaster();else renderPlayer()}}
+
+/* player */
+let lastMine=null;
+function renderPlayer(){
+ const L=ph.players||[],me=L.find(p=>p.id===ph.myId);
+ if(!me){if(ph.ok){$("#pBody").innerHTML=`<div class="glass me" style="padding:26px"><h2 style="font-size:20px">You were removed from the board</h2><p class="muted">Ask the host, or sign up again.</p><button type="button" id="again">Sign up again</button></div>`;$("#again").onclick=()=>{try{localStorage.removeItem("dire-me")}catch(e){}location.href=base+"?room="+ph.code}}return}
+ const t=totals(L),mine=sortP(L.filter(p=>p.team===me.team)),rank=mine.findIndex(p=>p.id===me.id)+1;
+ const lead=t.red===t.green?"The teams are tied":(t.red>t.green?"Red":"Green")+" team is winning";
+ const tn=me.team==="red"?"Red team":"Green team";
+ $("#pBody").innerHTML=`<div class="me glass ${me.team}">${avatar(me.name,1)}<div class="nm">${esc(me.name)}</div><span class="badge ${me.team}">${tn}</span><div class="mypts" id="mypts">${me.pts}</div><div class="muted" style="font-weight:700">your points · ${ord(rank)} on your team</div></div>
+ <div class="scorecards"><div class="sc red glass"><span class="muted" style="font-weight:700">Red team</span><b>${t.red}</b></div><div class="sc green glass"><span class="muted" style="font-weight:700">Green team</span><b>${t.green}</b></div></div>
+ <div class="status">${lead} · <span class="dot on" id="liveDot"></span><span id="liveTxt">Connected</span></div>`;
+ if(lastMine!=null&&lastMine!==me.pts){const e=$("#mypts");e.classList.add("bump");if(navigator.vibrate)try{navigator.vibrate(60)}catch(x){}}
+ lastMine=me.pts;
+}
+
+/* master */
+let step=1,openRow=null;
+function renderMaster(){
+ const L=ph.players||[],t=totals(L);
+ const sec=team=>{const ps=sortP(L.filter(p=>p.team===team));return`<div class="msec glass ${team}"><h2><span>${team==="red"?"Red team":"Green team"}</span><span>${t[team]}</span></h2>${ps.length?ps.map(p=>`<div class="mrow" data-id="${esc(p.id)}">${avatar(p.name)}<span class="nm">${esc(p.name)}</span><span class="pts">${p.pts}</span><div class="btns"><button type="button" class="minus" aria-label="Take ${step} from ${esc(p.name)}">−${step}</button><button type="button" class="plus" aria-label="Give ${step} to ${esc(p.name)}">+${step}</button><button type="button" class="more" aria-label="More options for ${esc(p.name)}">⋯</button></div>${openRow===p.id?`<div class="opts"><button type="button" class="ghost" data-act="team">Move to ${team==="red"?"Green":"Red"}</button><button type="button" class="danger" data-act="del">Remove ${esc(p.name)}</button></div>`:""}</div>`).join(""):`<div class="muted" style="font-weight:700">Nobody yet</div>`}</div>`};
+ $("#mBody").innerHTML=`<div class="mhead"><h1 class="brand">Master <span class="g">controls</span></h1><span class="pill"><span class="dot on" id="liveDot"></span><span id="liveTxt">Connected</span></span></div>
+ <div class="steps glass" role="group" aria-label="Points per tap"><span>Points per tap</span>${[1,5,10,25,50].map(s=>`<button type="button" data-step="${s}" aria-pressed="${s===step}">${s}</button>`).join("")}</div>
+ ${sec("red")}${sec("green")}
+ <form class="addf glass" id="addF"><div><label for="addN" style="margin-top:0">Add someone without a phone</label><input id="addN" maxlength="18" placeholder="Name"></div><button type="submit" class="ghost" data-team="red" style="color:#ff9aa5">+ Red</button><button type="submit" class="ghost" data-team="green" style="color:#7ff0c3">+ Green</button></form>
+ <div class="mfoot"><button type="button" class="ghost" id="undoB">Undo last points</button><button type="button" class="danger" id="resetB">Reset all points to 0</button></div>`;
+ const send=m=>{if(ph.conn&&ph.conn.open)ph.conn.send(m);else toast("Not connected, try again")};
+ for(const b of document.querySelectorAll("[data-step]"))b.onclick=()=>{step=+b.dataset.step;renderMaster()};
+ for(const r of document.querySelectorAll(".mrow")){const id=r.dataset.id;
+  r.querySelector(".plus").onclick=()=>{send({t:"pts",id,d:step});if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}};
+  r.querySelector(".minus").onclick=()=>send({t:"pts",id,d:-step});
+  r.querySelector(".more").onclick=()=>{openRow=openRow===id?null:id;renderMaster()};
+  for(const o of r.querySelectorAll("[data-act]"))o.onclick=()=>{if(o.dataset.act==="del"&&!o.dataset.sure){o.dataset.sure=1;o.textContent="Tap again to remove";return}send({t:o.dataset.act,id});openRow=null}}
+ let addTeam="red";for(const b of document.querySelectorAll("#addF button"))b.onclick=()=>{addTeam=b.dataset.team};
+ $("#addF").onsubmit=e=>{e.preventDefault();const n=$("#addN").value.trim();if(!n)return;send({t:"add",name:n,team:addTeam});toast(n+" added")};
+ $("#undoB").onclick=()=>{send({t:"undo"});toast("Undone")};
+ $("#resetB").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to reset everyone";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Reset all points to 0"}},4000);return}send({t:"reset"});toast("All points reset")};
+}
+
+/* boot */
+const qs=new URLSearchParams(location.search),room=(qs.get("room")||"").toUpperCase().slice(0,4),key=qs.get("key");
+let team="";for(const b of document.querySelectorAll(".tpick"))b.onclick=()=>{team=b.dataset.team;for(const x of document.querySelectorAll(".tpick"))x.setAttribute("aria-checked",x===b)};
+if(room)$("#codeIn").value=room;
+const saved=load("dire-me",null);
+if(saved&&!key){$("#nameIn").value=saved.name||"";if(saved.team){const b=document.querySelector(`.tpick[data-team="${saved.team}"]`);if(b)b.click()}if(!room&&saved.code)$("#codeIn").value=saved.code}
+$("#joinForm").addEventListener("submit",e=>{e.preventDefault();
+ const name=$("#nameIn").value.trim(),code=$("#codeIn").value.trim().toUpperCase();
+ if(!name){$("#joinErr").textContent="Enter your name";return}
+ if(!team){$("#joinErr").textContent="Pick Red or Green";return}
+ if(code.length!==4){$("#joinErr").textContent="Enter the 4-letter code on the TV";return}
+ const prev=load("dire-me",null),token=prev&&prev.code===code&&prev.name===name&&prev.token?prev.token:rid(16);
+ $("#joinBtn").disabled=true;$("#joinErr").textContent="Connecting…";
+ ph={role:"player",code,name,team,token};phConnect()});
+if(key&&room){ph={role:"master",code:room,key};show("master");$("#mBody").innerHTML=`<div class="glass" style="padding:24px;text-align:center"><h2 style="font-size:20px">Connecting the master phone…</h2></div>`;phConnect()}
+else if(saved&&room&&saved.code===room&&saved.token){ph={role:"player",code:room,name:saved.name,team:saved.team,token:saved.token};phConnect()}
+}
+</script>
+</body>
+</html>
